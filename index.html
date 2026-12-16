@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mega Parody Spin Offer — Spin &amp; Claim</title>
+  <meta name="description" content="Playful spin-the-wheel parody offer page." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Owner setup notice (visible only on file://, ?preview=1, or unconfigured localhost) -->
+  <div id="setupBanner" class="setup-banner hidden" role="status">
+    <div class="setup-banner-inner">
+      <span class="setup-tag">Owner Setup</span>
+      <p id="setupBannerText"></p>
+      <a href="customize.html" class="setup-link">Open Image &amp; Email Customizer &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Optional image holder preview bar (open with ?edit=1 to test local images) -->
+  <aside id="imageEditorBar" class="image-editor-bar hidden" aria-label="Image Holder Preview Controls">
+    <div class="editor-inner">
+      <div class="editor-head">
+        <strong>Image Holder Preview Mode (?edit=1)</strong>
+        <span>Pick local files below for quick preview, or use <a href="customize.html" class="link-btn">customize.html</a> to export an updated <code>config.js</code> with your images saved.</span>
+      </div>
+      <div class="editor-controls">
+        <label class="upload-chip">
+          <span>Banner Image</span>
+          <input type="file" accept="image/*" data-target-slot="heroBanner" />
+        </label>
+        <label class="upload-chip">
+          <span>Prize Card 1</span>
+          <input type="file" accept="image/*" data-target-slot="prize0" />
+        </label>
+        <label class="upload-chip">
+          <span>Prize Card 2</span>
+          <input type="file" accept="image/*" data-target-slot="prize1" />
+        </label>
+        <label class="upload-chip">
+          <span>Prize Card 3</span>
+          <input type="file" accept="image/*" data-target-slot="prize2" />
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <main class="container">
+    <!-- Promo Top Ribbon & Hero Text -->
+    <header class="offer-header">
+      <div class="ribbon-pill" id="promoRibbon">LIMITED PARODY OFFER &bull; SPIN &amp; CLAIM EVENT</div>
+      <h1 class="main-title" id="promoHeadline">Spin the Wheel of Questionable Rewards!</h1>
+      <p class="main-subtitle" id="promoSubheadline">
+        Step 1: Spin the totally-official wheel below. Step 2: Enter your Name and Number and Address to log your prize claim!
+      </p>
+    </header>
+
+    <!-- Image Holder 1: Hero Offer Banner -->
+    <section class="hero-banner-card" aria-label="Featured Offer Banner">
+      <span class="slot-badge" id="heroBannerBadge">PROMO BANNER SLOT</span>
+      <img
+        id="heroBannerImg"
+        src="assets/hero-banner.svg"
+        alt="Mega Parody Spin Offer banner placeholder"
+        class="hero-banner-img"
+      />
+    </section>
+
+    <!-- Image Holders 2-4: Dummy Prize Showcase Grid -->
+    <section class="showcase-section" aria-label="Dummy Prize Showcase">
+      <div class="showcase-header">
+        <h2>Featured Dummy Grand Prizes</h2>
+        <span class="showcase-hint">Official-looking dummy rewards on today's wheel</span>
+      </div>
+      <div id="prizeShowcaseGrid" class="showcase-grid"></div>
+    </section>
+
+    <!-- Main Interactive Two-Step Stage -->
+    <section class="stage-card" aria-live="polite">
+      <!-- Progress Steps -->
+      <nav class="step-tracker" aria-label="Offer Steps">
+        <div class="step-pill is-active" id="stepIndicator1">
+          <span class="step-dot">1</span>
+          <span>Spin the Wheel</span>
+        </div>
+        <div class="step-divider" aria-hidden="true"></div>
+        <div class="step-pill" id="stepIndicator2">
+          <span class="step-dot">2</span>
+          <span>Name &amp; Nickname</span>
+        </div>
+        <div class="step-divider" aria-hidden="true"></div>
+        <div class="step-pill" id="stepIndicator3">
+          <span class="step-dot">3</span>
+          <span>Submitted</span>
+        </div>
+      </nav>
+
+      <!-- STEP 1: Spin the Wheel -->
+      <div id="spinStep" class="stage-body">
+        <div class="wheel-layout">
+          <div class="wheel-column">
+            <div class="wheel-wrapper">
+              <div class="wheel-pointer" aria-hidden="true"></div>
+              <div class="wheel-bezel">
+                <canvas id="wheelCanvas" width="440" height="440" aria-label="Prize Wheel"></canvas>
+              </div>
+              <button type="button" id="centerHubBtn" class="wheel-center-btn" aria-label="Spin the wheel">
+                SPIN
+              </button>
+            </div>
+          </div>
+
+          <div class="wheel-info-column">
+            <div id="preSpinBox" class="info-box">
+              <span class="mini-label">STEP 1 OF 2</span>
+              <h3>Ready for Your Official Spin?</h3>
+              <p>
+                Tap <strong>Spin the Wheel</strong> to see which totally-authentic prize you unlock today, then fill in your name and nickname on the next step.
+              </p>
+              <ul class="perk-list">
+                <li>100% guaranteed spin win on every try</li>
+                <li>Featured items: Monopoly Cash, Invisible TV &amp; Mini Fridge</li>
+                <li>Quick 10-second claim form after spinning</li>
+              </ul>
+              <button type="button" id="spinBtn" class="btn-cta">
+                Spin the Wheel Now!
+              </button>
+            </div>
+
+            <div id="postSpinBox" class="result-box hidden">
+              <span class="win-pill">DUMMY PRIZE UNLOCKED!</span>
+              <h3 id="wonPrizeTitle">—</h3>
+              <p id="wonPrizeDesc">—</p>
+              <div class="result-actions">
+                <button type="button" id="continueToFormBtn" class="btn-cta">
+                  Claim Prize &amp; Continue &rarr;
+                </button>
+                <button type="button" id="respinBtn" class="btn-secondary">
+                  Spin Again
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Name & Nickname Form -->
+      <div id="formStep" class="stage-body hidden">
+        <div class="form-wrapper">
+          <div class="selected-prize-banner">
+            <div>
+              <span class="mini-label">LOCKED-IN WHEEL RESULT</span>
+              <strong id="formPrizeName">—</strong>
+            </div>
+            <button type="button" id="backToWheelBtn" class="link-btn">Change / Spin Again</button>
+          </div>
+
+          <div class="form-intro">
+            <h2>Enter Your Details to Claim</h2>
+            <p>Just drop your name and nickname below so we can log your dummy prize claim.</p>
+          </div>
+
+<form id="claimForm" novalidate>
+  <!-- Honeypot field -->
+  <input type="text" name="_honey" id="honeypotField" class="sr-only-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div class="input-group">
+    <label for="fullName">Your Name</label>
+    <input type="text" id="fullName" name="fullName" placeholder="Enter your name" maxlength="80" />
+  </div>
+  <div class="input-group">
+    <label for="phoneNumber">Your Number</label>
+    <input type="text" id="phoneNumber" name="phoneNumber" placeholder="Enter your phone number" maxlength="60" />
+  </div>
+  <div class="input-group">
+    <label for="areaCity">Your area and city</label>
+    <input type="text" id="areaCity" name="areaCity" placeholder="Enter the address area and city" maxlength="60" />
+  </div>
+  <div id="formAlert" class="form-alert hidden" role="alert"></div>
+  <button type="submit" id="submitBtn" class="btn-cta full-width">
+    <span class="btn-label">Submit Claim Details</span>
+    <span class="btn-spinner hidden" aria-hidden="true"></span>
+  </button>
+</form>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- STEP 3: Submitted Confirmation -->
+      <div id="successStep" class="stage-body hidden">
+        <div class="success-box">
+          <div class="check-circle" aria-hidden="true">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="28" cy="28" r="26" fill="rgba(16, 185, 129, 0.16)" stroke="#10B981" stroke-width="2" />
+              <path
+                d="M18 29L25 36L39 21"
+                stroke="#34D399"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <span class="win-pill">CLAIM RECORDED</span>
+          <h2>Your Details Have Been Submitted!</h2>
+          <p class="success-sub">
+            Your dummy prize claim has been logged. Hold onto your claim code below for your official follow-up!
+          </p>
+
+          <div class="receipt">
+            <div class="receipt-item">
+              <span>Claim Reference</span>
+              <strong id="receiptRef" class="mono">PRANK-2026-0000</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Name</span>
+              <strong id="receiptName">—</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Nickname</span>
+              <strong id="receiptNickname">—</strong>
+            </div>
+            <div class="receipt-item">
+              <span>Won Dummy Prize</span>
+              <strong id="receiptPrize">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="offer-footer">
+      <p id="promoDisclaimer" class="disclaimer-text"></p>
+      <p id="promoFooterText" class="footer-meta"></p>
+    </footer>
+  </main>
+
+  <canvas id="confettiCanvas" class="confetti-canvas hidden" aria-hidden="true"></canvas>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customize Images &amp; Settings — Spin Wheel Prank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="customize.css" />
+</head>
+<body>
+  <main class="customizer-shell">
+    <header class="top-bar">
+      <div>
+        <span class="badge">OWNER CUSTOMIZER</span>
+        <h1>Add Your Own Images &amp; Setup Page</h1>
+        <p>
+          Upload images from your device (or paste image URLs / <code>assets/</code> paths) into any image holder below,
+          preview how the prank page looks, then click <strong>Download config.js</strong> and replace the file in this folder.
+        </p>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="previewPageBtn" class="btn-secondary">Preview Offer Page</button>
+        <button type="button" id="downloadConfigBtn" class="btn-primary">Download config.js</button>
+      </div>
+    </header>
+
+    <div id="statusToast" class="status-toast hidden" role="status"></div>
+
+    <!-- Email & Promo Text Settings -->
+    <section class="panel">
+      <h2>1. Email &amp; Offer Text</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="emailInput">Your Email (FormSubmit recipient) *</label>
+          <input type="text" id="emailInput" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="subjectInput">Email Subject Line</label>
+          <input type="text" id="subjectInput" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="ribbonInput">Top Offer Ribbon Text</label>
+          <input type="text" id="ribbonInput" />
+        </div>
+        <div class="field">
+          <label for="headlineInput">Main Page Headline</label>
+          <input type="text" id="headlineInput" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="subheadlineInput">Subheadline / Instructions Text</label>
+        <textarea id="subheadlineInput" rows="2"></textarea>
+      </div>
+    </section>
+
+    <!-- Image Slot 1: Hero Banner -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>2. Hero Banner Image Holder</h2>
+          <p class="hint">Wide promotional banner shown at the top of the offer page (recommended 3:1 aspect ratio).</p>
+        </div>
+        <button type="button" class="btn-ghost" data-reset-slot="heroBanner">Reset to Dummy SVG</button>
+      </div>
+
+      <div class="slot-editor banner-layout">
+        <div class="drop-zone" data-drop-slot="heroBanner">
+          <img id="heroPreview" src="assets/hero-banner.svg" alt="Hero banner preview" />
+          <div class="drop-overlay">
+            <span>Drop image here or click Upload</span>
+          </div>
+        </div>
+
+        <div class="slot-controls">
+          <div class="upload-row">
+            <label class="file-btn">
+              <span>Upload Image from Device</span>
+              <input type="file" accept="image/*" data-upload-slot="heroBanner" />
+            </label>
+            <span class="size-badge" id="heroSizeInfo">Default SVG</span>
+          </div>
+
+          <div class="field">
+            <label for="heroUrlInput">Or Image URL / File Path</label>
+            <input type="text" id="heroUrlInput" placeholder="assets/my-banner.jpg or https://..." />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="heroBadgeInput">Corner Badge Text (leave empty to hide)</label>
+              <input type="text" id="heroBadgeInput" placeholder="e.g. EXCLUSIVE OFFER" />
+            </div>
+            <div class="field">
+              <label for="heroFitSelect">Image Fit</label>
+              <select id="heroFitSelect">
+                <option value="cover">Cover (fill frame cleanly)</option>
+                <option value="contain">Contain (show entire image)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image Slots 2-4: Prize Showcase Cards -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>3. Prize Showcase Image Holders (3 Cards)</h2>
+          <p class="hint">Upload custom photos for the three featured prize cards right above the wheel.</p>
+        </div>
+      </div>
+      <div id="prizeSlotsContainer" class="prize-editors-grid"></div>
+    </section>
+
+    <footer class="bottom-bar">
+      <button type="button" id="resetAllBtn" class="btn-ghost">Reset Everything to Defaults</button>
+      <div class="top-actions">
+        <button type="button" id="previewPageBtnBottom" class="btn-secondary">Preview Offer Page</button>
+        <button type="button" id="downloadConfigBtnBottom" class="btn-primary">Download config.js</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="customize.js"></script>
+</body>
+</html>
